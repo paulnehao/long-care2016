@@ -1,4 +1,3 @@
-賣邁longcare 電訪紀錄
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -18,7 +17,7 @@
         header { border-bottom: 2px solid #e2e8f0; padding-bottom: 15px; margin-bottom: 25px; text-align: center; }
         h1 { color: var(--primary); margin: 0 0 6px 0; font-size: 24px; }
         .subtitle { color: #64748b; font-size: 14px; margin: 0; }
-        
+
         /* 頂部變數設定區 */
         .config-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 15px; margin-bottom: 25px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
         .config-item { display: flex; flex-direction: column; font-size: 13px; font-weight: bold; color: #1e40af; }
@@ -28,7 +27,7 @@
         .section-card { border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 25px; background: #fff; }
         .section-title { font-size: 18px; font-weight: bold; color: var(--primary); margin: 0 0 6px 0; display: flex; align-items: center; justify-content: space-between; }
         .section-desc { font-size: 13px; color: #d97706; margin-bottom: 15px; font-weight: bold; display: block; }
-        
+
         /* 紅字備註特效 */
         .desc-red { color: #dc2626; font-size: 14px; }
 
@@ -44,7 +43,7 @@
         .output-box { margin-top: 15px; }
         textarea { width: 100%; height: 110px; padding: 12px; border: 1px solid #94a3b8; border-radius: 6px; font-size: 15px; font-family: inherit; box-sizing: border-box; resize: vertical; background: #fcfcfc; }
         textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15); }
-        
+
         .btn-row { display: flex; gap: 10px; margin-top: 8px; }
         button { cursor: pointer; border: none; border-radius: 6px; font-weight: bold; font-size: 14px; padding: 10px 16px; transition: 0.2s; }
         .btn-copy { background: var(--primary); color: white; flex: 1; }
@@ -69,15 +68,15 @@
         <a href="careplan.html" style="color: white; text-decoration: none; padding: 8px 16px; border-radius: 4px; font-weight: bold; transition: 0.2s;">📝 照顧計畫生成</a>
     </div>
 
-    <!-- 頂部連動參數區 (五種獨立輸入框) -->
+    <!-- 頂部連動參數區 -->
     <div class="config-box">
         <div class="config-item">
             <label>訪視別與對象</label>
             <select id="targetRole" onchange="updateAll()">
                 <option value="家屬">家屬</option>
                 <option value="個案">個案本人</option>
-                <option value="案長子">案長子</option>
-                <option value="案長女">案長女</option>
+                <option value="案子">案子</option>
+                <option value="案女">案女</option>
                 <option value="案配偶">案配偶</option>
             </select>
         </div>
@@ -91,7 +90,7 @@
         </div>
         <div class="config-item">
             <label>日照 B單位名稱</label>
-            <input type="text" id="unitDayCare" placeholder="例：禾啟日照" value="禾啟日照" oninput="updateAll()">
+            <input type="text" id="unitDayCare" placeholder="例：禾啟日照" value="OO日照" oninput="updateAll()">
         </div>
         <div class="config-item">
             <label>C碼 單位名稱</label>
@@ -126,39 +125,63 @@
         <div class="section-title">2. 各項服務目標及整體計畫目標達成情形</div>
         <span class="section-desc">※ 書寫內容：照顧計劃中各服務類別服務執行狀況。請勾選相關項目：</span>
 
+        <!-- BA碼 居家照顧服務 -->
         <div class="Sub-group">
-            <span class="sub-title">▪ BA碼 照顧服務</span>
+            <span class="sub-title">▪ BA碼 居家照顧服務</span>
             <div class="checkbox-grid">
                 <label class="chk-card"><input type="checkbox" class="chk-f2" value="【BA碼】B單位【{unitHomeCare}】服務規律，有助穩定個案作息。【{role}】肯定居服細心度及整體品質，後續仍有服務需求。" onchange="updateField(2)"> 居服：起居平穩、工作細心</label>
                 <label class="chk-card"><input type="checkbox" class="chk-f2" value="【BA碼】B單位【{unitHomeCare}】居服員態度佳、技巧專業且落實各項服務，深獲案家信任，後續仍有服務需求。" onchange="updateField(2)"> 居服：動作熟練、建立信任</label>
                 <label class="chk-card"><input type="checkbox" class="chk-f2" value="【BA碼】【{role}】表示 B單位【{unitHomeCare}】居服員準時到宅，照顧內容符合預期，滿意度高，後續仍有服務需求。" onchange="updateField(2)"> 居服：準時到宅、符合預期</label>
                 <label class="chk-card"><input type="checkbox" class="chk-f2" value="【BA碼】【{role}】表示 B單位【{unitHomeCare}】服務穩定準時，後續仍有服務需求。" onchange="updateField(2)"> 居服：簡潔 (穩定準時)</label>
-                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【日照服務】於【{unitDayCare}】接受服務狀況平穩。機構定期透過聯絡簿或通訊軟體回報近況，家屬認同服務品質，後續仍有服務需求。" onchange="updateField(2)"> 日照：狀況平穩、機構回報</label>
                 <label class="chk-card"><input type="checkbox" class="chk-f2" value="【BA碼】透過居服協助日常照顧，有效維持個案起居品質並減輕家屬負荷，計畫目標穩定達成中。" onchange="updateField(2)"> 目標：維持品質、減輕負荷</label>
-                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【BA碼】本月截至電訪日，暫未使用本項服務。" onchange="updateField(2)"> 未使用：本月暫停服務</label>
+                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【BA碼】本月截至訪視日，暫未使用本項服務。" onchange="updateField(2)"> 未使用：本月暫停服務</label>
             </div>
         </div>
 
+        <!-- BB碼 日照服務 (六大核心服務) -->
+        <div class="Sub-group">
+            <span class="sub-title">▪ BB碼 日照服務（六大核心服務）</span>
+            <div class="checkbox-grid">
+                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【日照服務】{unitDayCare}作息規律看顧佳，家屬滿意，後續仍有服務需求。" onchange="updateField(2)"> 生活照顧：作息規律看顧佳</label>
+                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【日照服務】{unitDayCare}協助起居輔具，減輕白天負荷，後續仍有服務需求。" onchange="updateField(2)"> 生活照顧：協助起居輔具</label>
+                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【日照服務】{unitDayCare}每日量測給藥並回報，家屬肯定，後續仍有服務需求。" onchange="updateField(2)"> 健康管理：每日量測給藥回報</label>
+                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【日照服務】{unitDayCare}健康監測衛教，慢病平穩用藥安，後續仍有服務需求。" onchange="updateField(2)"> 健康管理：監測衛教慢病平穩</label>
+                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【日照服務】{unitDayCare}參與自立復能，配合佳延緩退化，後續仍有服務需求。" onchange="updateField(2)"> 復能訓練：參與自立復能</label>
+                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【日照服務】{unitDayCare}安排復健訓練，維持活動力滿意，後續仍有服務需求。" onchange="updateField(2)"> 復能訓練：復健維持活動力</label>
+                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【日照服務】{unitDayCare}參與文康活動，互動熱絡情緒穩，後續仍有服務需求。" onchange="updateField(2)"> 認知文康：互動熱絡情緒穩</label>
+                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【日照服務】{unitDayCare}活動多元，增加社交參與減緩退化。" onchange="updateField(2)"> 認知文康：活動多元增社交</label>
+                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【日照服務】{unitDayCare}餐食均衡適口，進食佳維營養，後續仍有服務需求。" onchange="updateField(2)"> 餐飲服務：均衡適口維營養</label>
+                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【日照服務】{unitDayCare}用餐規律，解決白天備餐困擾，滿意。" onchange="updateField(2)"> 餐飲服務：規律解備餐困擾</label>
+                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【日照服務】{unitDayCare}專車準時安全，減輕接送負荷，後續仍有服務需求。" onchange="updateField(2)"> 沐浴交通：專車準時安全</label>
+                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【日照服務】{unitDayCare}協助沐浴安全，解決防跌困擾，後續仍有服務需求。" onchange="updateField(2)"> 沐浴交通：協助沐浴防跌</label>
+                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【日照服務】於【{unitDayCare}】接受服務狀況平穩。機構定期透過聯絡簿或通訊軟體回報近況，家屬認同服務品質，後續仍有服務需求。" onchange="updateField(2)"> 綜合：狀況平穩、機構回報</label>
+                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【日照服務】本月截至訪視日，暫未使用本項服務。" onchange="updateField(2)"> 未使用：本月暫停服務</label>
+            </div>
+        </div>
+
+        <!-- C碼 專業服務 -->
         <div class="Sub-group">
             <span class="sub-title">▪ C碼 專業服務</span>
             <div class="checkbox-grid">
                 <label class="chk-card"><input type="checkbox" class="chk-f2" value="【C碼】追蹤單位【{unitC}】，單次服務達60分鐘。個案對復能指導接受度高且互動佳，後續仍有服務需求。" onchange="updateField(2)"> C碼：足60分、接受度高</label>
                 <label class="chk-card"><input type="checkbox" class="chk-f2" value="【C碼】追蹤單位【{unitC}】，專業人員指導細心。家屬可自行操作無礙並依規留存紀錄，後續仍有服務需求。" onchange="updateField(2)"> C碼：指導細心、家屬可自執行</label>
                 <label class="chk-card"><input type="checkbox" class="chk-f2" value="【C碼】專業介入後，主要照顧者已理解指導技巧，自行操作無礙，有效提升家庭自主照顧能力。" onchange="updateField(2)"> 目標：家屬熟稔技巧</label>
-                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【C碼】本月截至電訪日，暫未使用本項服務。" onchange="updateField(2)"> 未使用：本月暫停服務</label>
+                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【C碼】本月截至訪視日，暫未使用本項服務。" onchange="updateField(2)"> 未使用：本月暫停服務</label>
             </div>
         </div>
 
+        <!-- D碼 交通服務 -->
         <div class="Sub-group">
             <span class="sub-title">▪ D碼 交通服務</span>
             <div class="checkbox-grid">
                 <label class="chk-card"><input type="checkbox" class="chk-f2" value="【D碼】追蹤單位-【{unitD}】，案家熟稔預約流程且順利約車。滿意度高，大幅提升就醫便利性，持續服務需求。" onchange="updateField(2)"> D碼：順利約車、滿意度高</label>
                 <label class="chk-card"><input type="checkbox" class="chk-f2" value="【D碼】追蹤單位-【{unitD}】，就醫車程平穩。駕駛態度親切，耐心協助上下車維護安全，持續服務需求。" onchange="updateField(2)"> D碼：車程平穩、維護安全</label>
                 <label class="chk-card"><input type="checkbox" class="chk-f2" value="【D碼】交通車補助順利解決就醫交通問題，減輕家屬經濟與接送負荷，目標穩定達成中。" onchange="updateField(2)"> 目標：解決就醫痛點、減輕負荷</label>
-                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【D碼】本月截至電訪日，尚未提出申請。" onchange="updateField(2)"> 未使用：本月未申請</label>
+                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【D碼】本月截至訪視日，尚未提出申請。" onchange="updateField(2)"> 未使用：本月未申請</label>
             </div>
         </div>
 
+        <!-- EF碼 輔具及無障礙環改服務 -->
         <div class="Sub-group">
             <span class="sub-title">▪ EF碼 輔具及無障礙環改服務</span>
             <div class="checkbox-grid">
@@ -168,14 +191,16 @@
             </div>
         </div>
 
+        <!-- G碼 喘息服務 -->
         <div class="Sub-group">
             <span class="sub-title">▪ G碼 喘息服務</span>
             <div class="checkbox-grid">
                 <label class="chk-card"><input type="checkbox" class="chk-f2" value="【G碼】本月使用喘息服務，個案適應良好，有效紓解家屬照顧壓力，持續服務需求。" onchange="updateField(2)"> 喘息：適應良好、紓壓</label>
-                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【G碼】本月截至電訪日，尚未提出申請。" onchange="updateField(2)"> 未使用：本月未申請</label>
+                <label class="chk-card"><input type="checkbox" class="chk-f2" value="【G碼】本月截至訪視日，尚未提出申請。" onchange="updateField(2)"> 未使用：本月未申請</label>
             </div>
         </div>
-        
+
+        <!-- 其他 -->
         <div class="Sub-group">
             <span class="sub-title">▪ 其他 (營養餐 / 據點 / 整體目標)</span>
             <div class="checkbox-grid">
@@ -236,7 +261,7 @@
         <div class="Sub-group">
             <span class="sub-title">▪ 家庭照顧者負荷 & 季節/日常衛教提醒</span>
             <div class="checkbox-grid">
-                <label class="chk-card"><input type="checkbox" class="chk-f4" value="【家照負荷】追蹤【{role}】表示目前照顧負荷尚可，暫無喘息服務介入需求。" onchange="updateField(4)"> 家照追蹤：照顧負荷尚可、無家照需求</label>
+                <label class="chk-card"><input type="checkbox" class="chk-f4" value="【照顧負荷】追蹤【{role}】表示目前照顧負荷尚可，暫無喘息服務介入需求。" onchange="updateField(4)"> 家照追蹤：照顧負荷尚可、無家照需求</label>
                 <label class="chk-card"><input type="checkbox" class="chk-f4" value="【季節衛教】夏季炎熱，叮囑注意室內通風及定時補充水分，嚴防長輩脫水與熱傷害。" onchange="updateField(4)"> 夏季衛教：定時補水、防熱傷害</label>
                 <label class="chk-card"><input type="checkbox" class="chk-f4" value="【季節衛教】雨後濕熱，衛教落實「巡、倒、清、刷」清除積水。提醒外出防蚊，並留意雨天防滑。" onchange="updateField(4)"> 雨季衛教：登革熱防蚊、雨天防滑</label>
                 <label class="chk-card"><input type="checkbox" class="chk-f4" value="【季節衛教】早晚溫差大，建議留意氣溫變化適時協助添衣保暖；提醒規律服藥，降低心血管風險。" onchange="updateField(4)"> 冬季衛教：溫差保暖、規律服藥</label>
@@ -284,16 +309,14 @@
 
         checkboxes.forEach(chk => {
             let text = replaceVars(chk.value);
-            
-            // 先把當前的文字推入陣列（這保證了文字會在最上面）
             lines.push(text);
-            
+
             // 如果是第 4 欄，且剛剛推入的那一行是「1. 訪視對象：...」，就在它後面緊接著推入一行空白
             if (num === 4 && text.startsWith('1. 訪視對象：')) {
-                lines.push(''); 
+                lines.push('');
             }
         });
-        
+
         document.getElementById('field' + num).value = lines.join('\n');
     }
 
@@ -335,7 +358,6 @@
                 document.getElementById('field' + i).value = '';
             }
             document.getElementById('targetPhone').value = '';
-            // 重新帶入預設勾選
             updateAll();
         }
     }
